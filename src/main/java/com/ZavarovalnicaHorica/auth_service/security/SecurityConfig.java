@@ -2,6 +2,7 @@ package com.ZavarovalnicaHorica.auth_service.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -41,6 +42,8 @@ public class SecurityConfig {
                 .headers(h -> h.frameOptions(f -> f.sameOrigin())) // H2 console runs in a frame
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(PUBLIC_URLS).permitAll()
+                        // The user list is for employees only (customers must not see other customers).
+                        .requestMatchers(HttpMethod.GET, "/auth/users").hasAnyRole("AGENT", "REVIEWER", "ADMIN")
                         .anyRequest().authenticated())
                 // Read "Authorization: Bearer <jwt>" and check it with the JwtDecoder bean.
                 .oauth2ResourceServer(o -> o.jwt(j -> j.jwtAuthenticationConverter(jwtAuthenticationConverter())));

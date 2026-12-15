@@ -2,6 +2,7 @@ package com.ZavarovalnicaHorica.auth_service.common;
 
 import com.ZavarovalnicaHorica.auth_service.auth.EmailAlreadyUsedException;
 import com.ZavarovalnicaHorica.auth_service.auth.InvalidCredentialsException;
+import com.ZavarovalnicaHorica.auth_service.auth.UnknownRoleException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -26,6 +27,11 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidCredentialsException.class)
     public ProblemDetail invalidCredentials(InvalidCredentialsException e) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.UNAUTHORIZED, e.getMessage());
+    }
+
+    @ExceptionHandler(UnknownRoleException.class)
+    public ProblemDetail unknownRole(UnknownRoleException e) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, e.getMessage());
     }
 
     /** @Valid failed: return which fields are wrong, e.g. {"password": "size must be between 8 and 72"}. */

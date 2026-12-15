@@ -13,9 +13,11 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
 import java.util.UUID;
 
 /** HTTP layer only: read the request, call AuthService, return the result. */
@@ -45,5 +47,15 @@ public class AuthController {
     @SecurityRequirement(name = "bearerAuth") // shows the lock icon in Swagger
     public UserResponse me(@AuthenticationPrincipal Jwt jwt) {
         return authService.currentUser(UUID.fromString(jwt.getSubject()));
+    }
+
+    /**
+     * Employees only (AGENT, REVIEWER, ADMIN, see SecurityConfig).
+     * ?role=staff → every employee, ?role=REVIEWER → one role, no role → every user.
+     */
+    @GetMapping("/users")
+    @SecurityRequirement(name = "bearerAuth")
+    public List<UserResponse> users(@RequestParam(required = false) String role) {
+        return authService.listUsers(role);
     }
 }
