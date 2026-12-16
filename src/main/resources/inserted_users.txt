@@ -1,0 +1,18 @@
+# ZavarovalnicaHorica - Staging Test Users
+# USER_ID                              | EMAIL              | PASSWORD        | ROLE
+
+# --- ADMINS ---
+10000000-0000-0000-0000-000000000001   | admin1@test.com    | AdminPass123!   | ADMIN
+10000000-0000-0000-0000-000000000002   | admin2@test.com    | AdminPass123!   | ADMIN
+
+# --- AGENTS ---
+20000000-0000-0000-0000-000000000001   | agent1@test.com    | AgentPass123!   | AGENT
+20000000-0000-0000-0000-000000000002   | agent2@test.com    | AgentPass123!   | AGENT
+
+# --- REVIEWERS ---
+30000000-0000-0000-0000-000000000001   | reviewer1@test.com | ReviewerPass123!| REVIEWER
+30000000-0000-0000-0000-000000000002   | reviewer2@test.com | ReviewerPass123!| REVIEWER
+
+# --- CLIENTS ---
+40000000-0000-0000-0000-000000000001   | client1@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000002   | client2@test.com   | ClientPass123!  | CLIENT
