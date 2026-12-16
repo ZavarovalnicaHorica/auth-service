@@ -16,3 +16,13 @@
 # --- CLIENTS ---
 40000000-0000-0000-0000-000000000001   | client1@test.com   | ClientPass123!  | CLIENT
 40000000-0000-0000-0000-000000000002   | client2@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000003   | client3@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000004   | client4@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000005   | client5@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000006   | client6@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000007   | client7@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000008   | client8@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000009   | client9@test.com   | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000010   | client10@test.com  | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000011   | client11@test.com  | ClientPass123!  | CLIENT
+40000000-0000-0000-0000-000000000012   | client12@test.com  | ClientPass123!  | CLIENT
