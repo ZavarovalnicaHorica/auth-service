@@ -29,6 +29,7 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/v3/api-docs/**",          // Swagger's API description
             "/actuator/health/**",      // Kubernetes probes
+            "/actuator/prometheus",     // internal Prometheus metrics scrape
             "/h2-console/**",           // only enabled in the local profile
             "/error"                    // so error responses are not replaced by 401
     };
